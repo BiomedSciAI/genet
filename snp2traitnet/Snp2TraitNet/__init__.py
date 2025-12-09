@@ -1,0 +1,1 @@
+# Snp2TraitNet/__init__.py

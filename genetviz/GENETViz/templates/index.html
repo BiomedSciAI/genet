@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>GENET</title>
+        <link rel="stylesheet" href="https://1.www.s81c.com/common/carbon-for-ibm-dotcom/tag/latest/plex.css" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+        <script src="https://rawcdn.githack.com/Kcnarf/d3-weighted-voronoi/v1.1.3/build/d3-weighted-voronoi.js"></script>
+        <script src="https://rawcdn.githack.com/Kcnarf/d3-voronoi-map/v2.1.1/build/d3-voronoi-map.js"></script>
+        <script src="https://rawcdn.githack.com/Kcnarf/d3-voronoi-treemap/v1.1.2/build/d3-voronoi-treemap.js"></script>
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@genome-spy/core@0.55.x"></script>
+        <script src="https://cdn.jsdelivr.net/npm/igv@3.2.4/dist/igv.min.js"></script>
+        <script src="https://3dmol.org/build/3Dmol-min.js"></script>
+        <script src="https://unpkg.com/@rdkit/rdkit/dist/RDKit_minimal.js"></script>
+        <script src="https://unpkg.com/ngl@2.4.0/dist/ngl.js"></script>
+        <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='css/main.css')}}">
+        <script src="{{ url_for('static', filename='apikey/apikey.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/helper.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/tr.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/us.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/oo.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/vr.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/nl.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/rtcb.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/etcb.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/bs.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/ps.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    </head>
+    <body>
+        {% include "partials/navigation.html" ignore missing %}
+        
+        <div class="content_container">
+            <div id="cb_container">
+                <div id="rtcb_container"></div>
+                <div id="etcb_container"></div>
+            </div>
+            <div id="vis">
+                <div id="nl"></div>
+                <div id="us"></div>
+            </div>
+            <div id="text_container"></div>
+            <div id="popup_container">
+                <div id="popup-vis"></div>
+                <div id="oo-vis"></div>
+            </div>
+        </div>
+
+        <div class="container mt-5">
+            <div id="errorAlert" class="alert alert-danger d-none text-center" role="alert">
+                No data is available to show. Check out the README.md to download the pre-processed dataset or run the pipeline to build your own dataset.
+            </div>
+        </div>
+
+    </body>
+</html>
+
+<script type="text/javascript">
+
+    var data = JSON.parse({{data|tojson|safe}});
+    var llm_service = "{{llm_service}}";
+    var datasets_info = JSON.parse({{datasets_info|tojson|safe}});
+    
+    if(isObjectEmpty(data)){
+        showError();
+    }
+
+    createDropdownMenu(datasets_info, 'dataset_info');
+
+    main(data["graph"], data["graph_entities"], data["graph_relations"], llm_service);
+
+    document.addEventListener('click', e => {
+      if (e.target.matches('.choice')) {
+        e.preventDefault();
+        const val = e.target.dataset.value;
+        const val_array = val.split(":").map(v=>v.trim());
+        resetViews(["rtcb_container", "etcb_container", "nl", "us", "text_container", "popup-vis", "oo-vis"]);
+        loadFiles(val_array[0], val_array[1], main, llm_service); 
+      }
+    });
+</script>

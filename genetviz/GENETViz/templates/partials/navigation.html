@@ -1,0 +1,34 @@
+<nav class="navbar bg-dark border-bottom border-body" data-bs-theme="dark">
+    <div id="container-fluid" class="container-fluid">
+        <a class="navbar-brand" href="#">Genet</a>
+        <ul class="navbar-nav ml-auto" id="dataset_info">
+            
+        </ul>
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <div class="custom-control custom-checkbox custom-control-inline">
+                    <input type="checkbox" class="custom-control-input" id="enableProportionSliderCheckbox">
+                    <label class="custom-control-label" for="enableProportionSliderCheckbox"> Filter by Frequency </label>
+                </div>
+            </li>
+            <li class="nav-item">
+                <input type="range" class="custom-range" id="proportionSlider" value="100" min="0" max="100" disabled>
+                <span id="proportionSliderValueLabel">Top 100%</span>
+            </li>
+        </ul>
+        <div id="er-search-container">
+            <input type="text" id="er-search-input" placeholder="Search Entity Names" class="form-control">
+            <div id="er-suggestions"></div>
+        </div>
+        <div class="nav-item">
+            <div id="er-bubbles"></div>
+        </div>
+        <div id="pmc-search-container">
+            <input type="text" id="pmc-search-input" placeholder="Search PMC IDs (Number Only)" class="form-control">
+            <div id="pmc-suggestions"></div>
+        </div>
+        <div class="nav-item">
+            <div id="pmc-bubbles"></div>
+        </div>
+    </div>
+</nav>

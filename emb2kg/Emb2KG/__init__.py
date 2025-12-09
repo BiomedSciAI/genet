@@ -1,0 +1,1 @@
+# Emb2KG/__init__.py

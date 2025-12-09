@@ -1,0 +1,20 @@
+[build-system]
+requires = [ "setuptools>=64", "wheel",]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "GENETViz"
+version = "0.1.0"
+description = "A Flask web application for GENET Visualization"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [ "blinker==1.9.0", "click==8.3.0", "flask==3.1.2", "itsdangerous==2.2.0", "jinja2==3.1.6", "markupsafe==3.0.3", "numpy==2.3.4", "pandas==2.3.3", "python-dateutil==2.9.0.post0", "pytz==2025.2", "simplejson==3.20.2", "six==1.17.0", "toml==0.10.2", "tzdata==2025.2", "werkzeug==3.1.3",]
+[[project.authors]]
+name = "Bum Chul Kwon"
+email = "bumchul.kwon@us.ibm.com"
+
+[project.scripts]
+run_genet = "GENETViz.app:main"
+
+[tool.setuptools.package-data]
+GENETViz = [ "templates/**/*.html", "static/**/*",]
