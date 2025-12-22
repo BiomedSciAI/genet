@@ -1,5 +1,7 @@
 # GENET
 
+[![bioRxiv](https://img.shields.io/badge/Preprint-bioRxiv-orange.svg)](https://www.biorxiv.org/content/10.64898/2025.12.12.694029v1)
+
 GENET is a computational workflow designed for the processing, analysis, and visualization of biomedical entities and relations in scientific literature. It integrates multiple components to support tasks that involve trait-gene association discovery, literature mining, knowledge graph construction, and  interactive visualizations.
 
 ## Overview
@@ -124,6 +126,8 @@ If you find our work useful for your research, we ask you to cite our work:
     title={GENET: AI-Powered Interactive Visualization Workflows to Explore Biomedical Entity Networks},
     author={Bum Chul Kwon and Natasha Mulligan and Joao Bettencourt-Silva and Ta-Hsin Li and Bharath Dandala and Feng Lin and Ching-Huei Tsou and Pablo Meyer},
     year={2025},
-    url={https://github.com/BiomedSciAI/genet},
+    doi = {10.64898/2025.12.12.694029},
+    eprint = {https://www.biorxiv.org/content/early/2025/12/16/2025.12.12.694029.full.pdf},
+    journal = {bioRxiv}
 }
 ```
