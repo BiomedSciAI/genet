@@ -22,6 +22,9 @@ snp2trait.txt
 build_project.py
 .containerignore
 *.egg-info
+experiment/config/local.yaml
+experiment/config/artifacts.local.yaml
+.venv-judges/
 
 # Container
 containerfile

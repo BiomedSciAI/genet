@@ -1,0 +1,4 @@
+include config/paper.yaml config/artifacts.example.yaml
+exclude config/local.yaml config/*.local.yaml
+prune output
+prune .venv

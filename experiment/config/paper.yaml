@@ -1,0 +1,48 @@
+t0: "2022-12-31"
+snapshot: "2026-10-06"
+years: [2020, 2021, 2022]
+corpus_field: MeSH Major Topic
+seed: 101
+headline_k: 100
+methods: [GENET-H2, B1, B2, B3]
+extractor:
+  model: your-model-name
+  base_url: http://localhost:8000/v1
+  max_tokens: 6000
+  max_triples: 8
+  workers: 1
+s2t:
+  k_pred: 200
+  g1_size: 30
+  expand_genes: 20
+  traits_per_snp: 10
+  n_related: 5
+  k_pred_related: 50
+hypotheses:
+  hub_frac: 0.05
+  n_lit_genes: 30
+  c_types: [gene/protein, chemical/drug, disease/phenotype, organism/microbe, metabolite]
+  top_per_type: 200000
+judges: [autotrust, pplx]
+diseases:
+  pd:
+    disease: PD
+    disease_label: Parkinson disease
+    mesh_heading: Parkinson Disease
+    disease_node: MeSH:D010300
+    disease_aliases: []
+    seeds: [MONDO_0005180, MONDO_0008199]
+  ad:
+    disease: AD
+    disease_label: Alzheimer disease
+    mesh_heading: Alzheimer Disease
+    disease_node: MeSH:D000544
+    disease_aliases: []
+    seeds: [MONDO_0004975, EFO_1001870]
+  ibd:
+    disease: IBD
+    disease_label: inflammatory bowel disease
+    mesh_heading: Inflammatory Bowel Diseases
+    disease_node: MeSH:D015212
+    disease_aliases: [MeSH:D003424, MeSH:D003093]
+    seeds: [EFO_0003767, MONDO_0009960, EFO_0000384, EFO_0000729]

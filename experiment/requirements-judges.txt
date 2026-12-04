@@ -1,0 +1,10 @@
+# Optional Apple Silicon live-judge runtime (install via: bash install.sh --live-judges).
+jev27b-mlx @ https://github.com/internet-projects/autotrust-jev27b-mlx/archive/5ef540537b4fc38e6b1586f321d234b465040bc9.zip
+mlx>=0.32
+mlx-vlm>=0.7.6
+transformers>=5.17
+huggingface-hub
+numpy
+pillow
+fastapi
+uvicorn

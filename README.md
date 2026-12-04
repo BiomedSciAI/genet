@@ -12,10 +12,11 @@ This repository includes the following modules:
 * **LitMiner** – Extracts biomedical entities and relations from literature using in-context learning.
 * **Emb2KG** – Produces and then converts embedding representations of biomedical entities and relations into structured knowledge graphs.
 * **GENETViz** – Provides interactive visualizations for exploring biomedical entities networks.
+* **Experiment** – Runs or verifies the PD, AD, and IBD evaluation workflow; see [experiment/README.md](experiment/README.md).
 
 ## Getting Started
 
-To get started with this project, you'll need to install all four modules: snp2traitnet, litminer, emb2kg, and genetviz. Then, you'll need to download and place model weights and datafiles in proper places. You can do these by running the following commands on CLI:
+Install [uv](https://docs.astral.sh/uv/), then clone the repository and run the installer to create `.venv` (Python 3.12) and download the public checkpoint and demo assets:
 
 ```
 git clone https://github.com/BiomedSciAI/genet.git
@@ -23,6 +24,8 @@ cd genet
 chmod +x install.sh
 ./install.sh
 ```
+
+Optional flags: `--skip-downloads` installs Python dependencies only; `--live-judges` creates `.venv-judges` for Apple Silicon live judging. See [experiment/README.md](experiment/README.md) for running or verifying the evaluation workflow.
 
 ## Install Ollama and Pull Model
 

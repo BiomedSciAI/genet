@@ -1,0 +1,4 @@
+output/
+.venv/
+config/artifacts.local.yaml
+config/local.yaml

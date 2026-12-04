@@ -1,0 +1,10 @@
+# Relative paths resolve from the repository root.
+data_dir: data/experiment
+source_runs: data/experiment/source-runs/your-run-id  # Replace with your run ID.
+source_ratings: data/experiment/source-ratings
+s2t_csv: snp2traitnet/Snp2TraitNet/datasets/snp2trait.csv
+s2t_checkpoint: snp2traitnet/Snp2TraitNet/output/snp2trait/checkpoints/snp2traitnet-checkpoint.ckpt
+s2t_csv_sha256: 8c377859dc5cef781f5b641bfbca1520661c1a574a713a419f0022efc75b5f88
+s2t_checkpoint_sha256: c716435cb1e991558d46ea485770233baf4e55e13140d98741215910858fae71
+judge_models_dir: data/experiment/judge-models
+judge_python: .venv-judges/bin/python

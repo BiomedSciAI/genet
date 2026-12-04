@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genet-paper-experiment"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["Snp2TraitNet==0.1.0", "numpy", "pandas", "requests", "pyyaml", "duckdb", "pyarrow", "torch"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+package-dir = {experiment = "."}
+packages = ["experiment", "experiment.core"]
+
+[tool.setuptools.package-data]
+experiment = ["config/paper.yaml", "config/artifacts.example.yaml"]
+
+[tool.setuptools.exclude-package-data]
+experiment = ["config/local.yaml", "config/*.local.yaml"]
